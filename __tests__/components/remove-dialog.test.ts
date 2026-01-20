@@ -140,9 +140,9 @@ describe('RemoveDialog Component Logic', () => {
     it('should navigate to home on success', async () => {
       const mockPush = jest.fn();
       const mockRemove = jest.fn().mockResolvedValue(undefined);
-      
+
       await mockRemove({ id: 'test-id' }).then(() => mockPush('/'));
-      
+
       expect(mockPush).toHaveBeenCalledWith('/');
     });
 
@@ -150,7 +150,7 @@ describe('RemoveDialog Component Logic', () => {
       const errorMessage = 'Document not found';
       const mockRemove = jest.fn().mockRejectedValue(new ConvexError(errorMessage));
       const mockToast = { error: jest.fn() };
-      
+
       try {
         await mockRemove({ id: 'test-id' });
       } catch (error) {
@@ -158,32 +158,32 @@ describe('RemoveDialog Component Logic', () => {
           mockToast.error(error.data);
         }
       }
-      
+
       expect(mockToast.error).toHaveBeenCalledWith(errorMessage);
     });
 
     it('should handle generic errors', async () => {
       const mockRemove = jest.fn().mockRejectedValue(new Error('Network error'));
       const mockToast = { error: jest.fn() };
-      
+
       try {
         await mockRemove({ id: 'test-id' });
       } catch (error) {
         const errorMessage = error instanceof ConvexError ? error.data : 'Something went wrong!';
         mockToast.error(errorMessage);
       }
-      
+
       expect(mockToast.error).toHaveBeenCalledWith('Something went wrong!');
     });
 
     it('should reset isRemoving in finally block', async () => {
       let isRemoving = true;
       const mockRemove = jest.fn().mockResolvedValue(undefined);
-      
+
       await mockRemove({ id: 'test-id' }).finally(() => {
         isRemoving = false;
       });
-      
+
       expect(isRemoving).toBe(false);
     });
   });
@@ -209,13 +209,13 @@ describe('RemoveDialog Component Logic', () => {
     it('should catch and handle errors', async () => {
       const mockRemove = jest.fn().mockRejectedValue(new Error('Failed'));
       let errorCaught = false;
-      
+
       try {
         await mockRemove({ id: 'test-id' });
       } catch (error) {
         errorCaught = true;
       }
-      
+
       expect(errorCaught).toBe(true);
     });
 
@@ -228,7 +228,7 @@ describe('RemoveDialog Component Logic', () => {
     it('should differentiate between ConvexError and generic Error', () => {
       const convexError = new ConvexError('Convex specific error');
       const genericError = new Error('Generic error');
-      
+
       expect(convexError instanceof ConvexError).toBe(true);
       expect(genericError instanceof ConvexError).toBe(false);
     });

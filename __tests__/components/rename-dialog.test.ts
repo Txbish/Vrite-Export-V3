@@ -265,20 +265,20 @@ describe('RenameDialog Component Logic', () => {
       const mockUpdate = jest.fn().mockResolvedValue(undefined);
       const documentId = 'test-doc-id';
       const title = 'New Title';
-      
+
       mockUpdate({ id: documentId, title });
-      
+
       expect(mockUpdate).toHaveBeenCalledWith({ id: documentId, title });
     });
 
     it('should close dialog on success', async () => {
       let open = true;
       const mockUpdate = jest.fn().mockResolvedValue(undefined);
-      
+
       await mockUpdate({ id: 'test-id', title: 'New Title' }).then(() => {
         open = false;
       });
-      
+
       expect(open).toBe(false);
     });
 
@@ -286,7 +286,7 @@ describe('RenameDialog Component Logic', () => {
       const errorMessage = 'Document not found';
       const mockUpdate = jest.fn().mockRejectedValue(new ConvexError(errorMessage));
       const mockToast = { error: jest.fn() };
-      
+
       try {
         await mockUpdate({ id: 'test-id', title: 'New Title' });
       } catch (error) {
@@ -294,39 +294,39 @@ describe('RenameDialog Component Logic', () => {
           mockToast.error(error.data);
         }
       }
-      
+
       expect(mockToast.error).toHaveBeenCalledWith(errorMessage);
     });
 
     it('should handle generic errors', async () => {
       const mockUpdate = jest.fn().mockRejectedValue(new Error('Network error'));
       const mockToast = { error: jest.fn() };
-      
+
       try {
         await mockUpdate({ id: 'test-id', title: 'New Title' });
       } catch (error) {
         const errorMessage = error instanceof ConvexError ? error.data : 'Something went wrong!';
         mockToast.error(errorMessage);
       }
-      
+
       expect(mockToast.error).toHaveBeenCalledWith('Something went wrong!');
     });
 
     it('should reset isUpdating in finally block', async () => {
       let isUpdating = true;
       const mockUpdate = jest.fn().mockResolvedValue(undefined);
-      
+
       await mockUpdate({ id: 'test-id', title: 'New Title' }).finally(() => {
         isUpdating = false;
       });
-      
+
       expect(isUpdating).toBe(false);
     });
 
     it('should reset isUpdating even on error', async () => {
       let isUpdating = true;
       const mockUpdate = jest.fn().mockRejectedValue(new Error('Failed'));
-      
+
       try {
         await mockUpdate({ id: 'test-id', title: 'New Title' });
       } catch (error) {
@@ -334,7 +334,7 @@ describe('RenameDialog Component Logic', () => {
       } finally {
         isUpdating = false;
       }
-      
+
       expect(isUpdating).toBe(false);
     });
   });
@@ -370,13 +370,13 @@ describe('RenameDialog Component Logic', () => {
     it('should catch and handle errors', async () => {
       const mockUpdate = jest.fn().mockRejectedValue(new Error('Failed'));
       let errorCaught = false;
-      
+
       try {
         await mockUpdate({ id: 'test-id', title: 'New Title' });
       } catch (error) {
         errorCaught = true;
       }
-      
+
       expect(errorCaught).toBe(true);
     });
 
@@ -389,7 +389,7 @@ describe('RenameDialog Component Logic', () => {
     it('should differentiate between ConvexError and generic Error', () => {
       const convexError = new ConvexError('Convex specific error');
       const genericError = new Error('Generic error');
-      
+
       expect(convexError instanceof ConvexError).toBe(true);
       expect(genericError instanceof ConvexError).toBe(false);
     });
@@ -397,13 +397,13 @@ describe('RenameDialog Component Logic', () => {
     it('should not close dialog on error', async () => {
       let open = true;
       const mockUpdate = jest.fn().mockRejectedValue(new Error('Failed'));
-      
+
       try {
         await mockUpdate({ id: 'test-id', title: 'New Title' });
       } catch (error) {
         // Dialog should remain open
       }
-      
+
       expect(open).toBe(true);
     });
   });
