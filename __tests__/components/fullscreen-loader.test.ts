@@ -130,7 +130,7 @@ describe('FullscreenLoader Component Logic', () => {
       const defaultClasses = 'flex min-h-screen flex-col items-center justify-center gap-2';
       const customClass = 'bg-gray-100';
       const classes = [defaultClasses, customClass];
-      
+
       expect(classes).toContain(defaultClasses);
       expect(classes).toContain(customClass);
     });
@@ -139,22 +139,15 @@ describe('FullscreenLoader Component Logic', () => {
       const className = undefined;
       const defaultClasses = 'flex min-h-screen flex-col items-center justify-center gap-2';
       const result = className || defaultClasses;
-      
+
       expect(result).toBe(defaultClasses);
     });
   });
 
   describe('styling classes', () => {
     it('should have correct base classes', () => {
-      const baseClasses = [
-        'flex',
-        'min-h-screen',
-        'flex-col',
-        'items-center',
-        'justify-center',
-        'gap-2'
-      ];
-      
+      const baseClasses = ['flex', 'min-h-screen', 'flex-col', 'items-center', 'justify-center', 'gap-2'];
+
       expect(baseClasses).toHaveLength(6);
       expect(baseClasses).toContain('flex');
       expect(baseClasses).toContain('min-h-screen');
@@ -217,9 +210,9 @@ describe('FullscreenLoader Component Logic', () => {
     it('should center content both ways', () => {
       const centered = {
         horizontal: 'items-center',
-        vertical: 'justify-center'
+        vertical: 'justify-center',
       };
-      
+
       expect(centered.horizontal).toBe('items-center');
       expect(centered.vertical).toBe('justify-center');
     });
