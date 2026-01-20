@@ -27,8 +27,8 @@ import { common, createLowlight } from 'lowlight';
 import ImageResize from 'tiptap-extension-resize-image';
 
 import { editorMargin, editorWidth } from '@/config/editor';
-import { FontSizeExtension } from '@/extensions/font-size';
-import { LineHeightExtension } from '@/extensions/line-height';
+import { FontSizeExtension } from '@/constants/extensions/font-size';
+import { LineHeightExtension } from '@/constants/extensions/line-height';
 import { useEditorStore } from '@/store/use-editor-store';
 
 import { Ruler } from './ruler';
