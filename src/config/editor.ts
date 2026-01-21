@@ -25,3 +25,31 @@ export const defaultLineHeight = '1.15';
 
 /** Editor minimum height in pixels */
 export const editorMinHeight = 1056; // in px (11 inches at 96 DPI)
+
+/** Maximum zoom level for editor */
+export const editorMaxZoom = 200; // in percent
+
+/** Minimum zoom level for editor */
+export const editorMinZoom = 50; // in percent
+
+/** Spelling check enabled by default */
+export const spellCheckEnabled = true;
+
+/** Auto-save interval in milliseconds */
+export const autoSaveInterval = 30000; // 30 seconds
+
+/** Calculate total editor width including margins */
+export const getEditorTotalWidth = (): number => {
+  return editorWidth + editorMargin * 2;
+};
+
+/** Validate editor dimensions */
+export const validateEditorDimensions = (width: number, margin: number): boolean => {
+  return width > 0 && margin >= 0 && width + margin * 2 > 100;
+};
+
+/** Get editor viewport ratio */
+export const getEditorViewportRatio = (viewportHeight: number): number => {
+  return viewportHeight / editorMinHeight;
+};
+
