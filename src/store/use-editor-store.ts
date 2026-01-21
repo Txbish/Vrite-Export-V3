@@ -43,7 +43,7 @@ export const useEditorStore = create<EditorState>((set) => ({
   setIsFocused: (focused) => set({ isFocused: focused }),
   wordCount: 0,
   setWordCount: (count) => set({ wordCount: count }),
-  
+
   // Additional state management
   selectedContent: null,
   setSelectedContent: (content) => set({ selectedContent: content }),

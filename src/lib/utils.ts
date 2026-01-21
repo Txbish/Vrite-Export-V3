@@ -42,9 +42,9 @@ export function truncate(text: string, maxLength: number): string {
 
 /**
  * Generates a unique ID string
- * 
+ *
  * @returns A unique identifier string
- * 
+ *
  * @example
  * generateId() // Returns something like "abc123xyz789"
  */
@@ -54,10 +54,10 @@ export function generateId(): string {
 
 /**
  * Validates if a string is a valid email address
- * 
+ *
  * @param email - Email string to validate
  * @returns True if valid email format, false otherwise
- * 
+ *
  * @example
  * isValidEmail('test@example.com') // Returns true
  * isValidEmail('invalid-email') // Returns false
@@ -69,11 +69,11 @@ export function isValidEmail(email: string): boolean {
 
 /**
  * Safely parses a JSON string
- * 
+ *
  * @param jsonString - JSON string to parse
  * @param fallback - Fallback value if parsing fails
  * @returns Parsed object or fallback value
- * 
+ *
  * @example
  * safeJsonParse('{\"key\": \"value\"}') // Returns {key: 'value'}
  * safeJsonParse('invalid', {}) // Returns {}
@@ -88,7 +88,7 @@ export function safeJsonParse<T>(jsonString: string, fallback: T): T {
 
 /**
  * Capitalizes the first letter of a string
- * 
+ *
  * @param str - String to capitalize
  * @returns Capitalized string
  */
@@ -99,7 +99,7 @@ export function capitalize(str: string): string {
 
 /**
  * Converts a string to slug format
- * 
+ *
  * @param str - String to convert
  * @returns Slug format string
  */
