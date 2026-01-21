@@ -38,19 +38,16 @@ export function useDebounce<T extends (...args: Parameters<T>) => ReturnType<T>>
 
 /**
  * Custom hook for throttling callback functions
- * 
+ *
  * Ensures a callback function is called at most once per specified time period.
  * Useful for performance optimization of high-frequency events.
- * 
+ *
  * @template T - The callback function type
  * @param callback - The function to throttle
  * @param delay - The throttle delay in milliseconds (default: 500ms)
  * @returns A throttled version of the callback function
  */
-export function useThrottle<T extends (...args: Parameters<T>) => ReturnType<T>>(
-  callback: T,
-  delay = 500,
-) {
+export function useThrottle<T extends (...args: Parameters<T>) => ReturnType<T>>(callback: T, delay = 500) {
   const timeoutRef = useRef<NodeJS.Timeout>(undefined);
   const callbackRef = useRef(callback);
   const lastCallRef = useRef(0);

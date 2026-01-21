@@ -52,4 +52,3 @@ export const validateEditorDimensions = (width: number, margin: number): boolean
 export const getEditorViewportRatio = (viewportHeight: number): number => {
   return viewportHeight / editorMinHeight;
 };
-
