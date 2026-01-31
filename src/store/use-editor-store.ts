@@ -17,6 +17,20 @@ interface EditorState {
   wordCount: number;
   /** Sets the word count */
   setWordCount: (count: number) => void;
+  /** Currently selected content */
+  selectedContent: string | null;
+  /** Sets the selected content */
+  setSelectedContent: (content: string | null) => void;
+  /** Whether there are unsaved changes */
+  hasUnsavedChanges: boolean;
+  /** Sets the unsaved changes flag */
+  setHasUnsavedChanges: (hasChanges: boolean) => void;
+  /** Current character count */
+  characterCount: number;
+  /** Sets the character count */
+  setCharacterCount: (count: number) => void;
+  /** Resets all editor state to defaults */
+  resetEditorState: () => void;
 }
 
 /**
@@ -29,4 +43,24 @@ export const useEditorStore = create<EditorState>((set) => ({
   setIsFocused: (focused) => set({ isFocused: focused }),
   wordCount: 0,
   setWordCount: (count) => set({ wordCount: count }),
+
+  // Additional state management
+  selectedContent: null,
+  setSelectedContent: (content) => set({ selectedContent: content }),
+
+  hasUnsavedChanges: false,
+  setHasUnsavedChanges: (hasChanges) => set({ hasUnsavedChanges: hasChanges }),
+
+  characterCount: 0,
+  setCharacterCount: (count) => set({ characterCount: count }),
+
+  resetEditorState: () =>
+    set({
+      editor: null,
+      isFocused: false,
+      wordCount: 0,
+      selectedContent: null,
+      hasUnsavedChanges: false,
+      characterCount: 0,
+    }),
 }));
