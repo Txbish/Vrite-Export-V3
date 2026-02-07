@@ -29,7 +29,7 @@
     "@google/generative-ai": "^0.24.0",
     "@liveblocks/client": "^2.23.2",
     "@liveblocks/node": "^2.16.0",
-    "@liveblocks/react": "^2.23.2",
+    "@liveblocks/react": "^3.13.3",
     "@liveblocks/react-tiptap": "^2.23.2",
     "@liveblocks/react-ui": "^2.23.2",
     "@radix-ui/react-alert-dialog": "^1.1.4",
